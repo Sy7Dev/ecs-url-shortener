@@ -1,6 +1,14 @@
+
+__pycache__/
+.DS_Store
+.env
+.plan
 .terraform/
+.venv/
+*.out
+*.pyc
 *.tfstate
 *.tfstate.*
 *.tfvars
 crash.log
-.DS_Store
+terraform.tfstate*
