@@ -1,0 +1,30 @@
+# Local-only additions: LocalStack provides a fake SQS so the full flow works offline.
+# Compose merges this file into docker-compose.yml automatically.
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: sqs
+    volumes:
+      - ./localstack-init.sh:/etc/localstack/init/ready.d/init.sh
+
+  api:
+    environment:
+      SQS_QUEUE_URL: http://localstack:4566/000000000000/click-events
+      AWS_ENDPOINT_URL: http://localstack:4566
+      AWS_REGION: eu-west-2
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    depends_on:
+      - localstack
+
+  worker:
+    environment:
+      AWS_ENDPOINT_URL: http://localstack:4566
+      AWS_REGION: eu-west-2
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    depends_on:
+      - localstack
