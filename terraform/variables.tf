@@ -9,3 +9,9 @@ variable "project" {
   type        = string
   default     = "ecs-url-shortener"
 }
+
+variable "image_tag" {
+  description = "Image tag used by the initial task definitions (CI deploys newer ones)"
+  type        = string
+  default     = "initial"
+}
